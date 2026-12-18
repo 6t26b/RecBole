@@ -1,0 +1,29 @@
+data_path: /home/whw/mnt/TQF1/RecBole/dataset
+benchmark_filename: [train, valid, test]
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+LIST_SUFFIX: _list
+ITEM_LIST_LENGTH_FIELD: item_length
+MAX_ITEM_LIST_LENGTH: 50
+alias_of_item_id: [item_id_list]
+load_col:
+  inter: [user_id, item_id_list, item_id]
+neg_sampling: ~
+train_neg_sample_args: ~
+eval_args:
+  split: ~
+  order: TO
+  group_by: user
+  mode: full
+metrics: [Hit, NDCG, MRR]
+topk: [10, 20, 50]
+valid_metric: NDCG@10
+metric_decimal_place: 4
+epochs: 100
+stopping_step: 10
+train_batch_size: 256
+eval_batch_size: 512
+learning_rate: 0.001
+seed: 2020
+reproducibility: True
+gpu_id: '1'
